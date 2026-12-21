@@ -1,0 +1,9 @@
+apiVersion: openchoreo.dev/v1alpha1
+metadata:
+  name: devops-pulse-workload
+endpoints:
+  - name: http
+    port: 8080
+    type: HTTP
+    visibility:
+      - external

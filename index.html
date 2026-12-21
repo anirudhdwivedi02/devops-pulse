@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevOps Pulse | Application Observatory</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8edf6;background:#0b1120;color-scheme:dark;--muted:#91a3bf;--line:#25334b;--panel:#141f33;--blue:#7da8ff;--green:#50d5a0;--red:#ff929a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#1c315b 0%,transparent 42%),#0b1120}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #7da8ff;outline-offset:3px}a{color:var(--blue)}.layout{max-width:1280px;margin:auto;padding:0 36px 36px}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}.brand{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:750;letter-spacing:-.6px}.mark{width:37px;height:37px;border-radius:11px;background:#5888fb;display:grid;place-items:center;color:#08162f;font-weight:900;font-size:22px}.topright{display:flex;align-items:center;gap:14px}.environment{color:var(--muted);font-size:13px}.health{display:flex;gap:8px;align-items:center;border:1px solid #285b52;background:#133b35;border-radius:24px;padding:8px 13px;font-size:12px;font-weight:650;color:#a2f3cb;white-space:nowrap}.dot{height:8px;width:8px;background:currentColor;border-radius:50%;box-shadow:0 0 9px currentColor}.hero{display:flex;align-items:end;justify-content:space-between;margin:37px 0 27px;gap:20px}.hero h1{font-size:clamp(28px,4vw,43px);letter-spacing:-1.7px;margin:8px 0;font-weight:760}.hero p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}.eyebrow{color:#8daeff;font-size:11px;text-transform:uppercase;letter-spacing:1.7px;font-weight:750}.btn{background:#1d2c46;border:1px solid #374963;border-radius:9px;padding:10px 14px;color:#ebf1ff;white-space:nowrap;transition:.15s}.btn:hover{background:#2b3f62}.btn.primary{background:#608cff;border-color:#608cff;color:#071633;font-weight:700}.btn.danger{color:#ffaaa8;border-color:#67414c;background:#35252f}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric,.panel{background:linear-gradient(140deg,#172437,#121d2e);border:1px solid var(--line);border-radius:15px;box-shadow:0 9px 25px #02081730}.metric{padding:20px}.metric-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:13px;gap:8px}.metric-icon{font-size:15px;color:#8fb2f8;background:#233653;border-radius:8px;display:grid;place-items:center;width:30px;height:30px}.metric-value{font-size:30px;font-weight:730;letter-spacing:-.7px;margin:15px 0 5px;font-variant-numeric:tabular-nums}.hint{color:var(--muted);font-size:12px}.content{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}.panel{padding:23px;min-width:0}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.panel h2{font-size:17px;margin:0;font-weight:690;letter-spacing:-.3px}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:5px 8px;white-space:nowrap}.service{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{padding:14px 16px;border:1px solid #293a52;border-radius:10px;background:#101a2c}.field .value{margin-top:7px;font-weight:680;font-size:14px;overflow-wrap:anywhere}.field .good{color:var(--green)}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.testresult{min-height:35px;font-size:12px;line-height:1.5;color:var(--muted);margin:12px 0 0}.chart{display:flex;flex-direction:column;gap:18px;padding-top:4px}.statline{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px}.statline span:first-child{color:var(--muted)}.track{height:12px;border-radius:8px;background:#29374e;overflow:hidden}.fill{width:0%;height:100%;border-radius:8px;transition:width .5s ease}.s{background:linear-gradient(90deg,#27a884,#54dfae)}.e{background:linear-gradient(90deg,#d96c81,#ff9a99)}.summary{display:flex;align-items:center;gap:13px;border-top:1px solid var(--line);padding-top:18px}.ring{width:61px;height:61px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0deg,#28364d 0deg);flex:none}.ring:after{content:attr(data-rate);height:47px;width:47px;background:#142033;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;min-width:470px;font-size:13px;text-align:left}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;font-weight:650;padding:11px 12px;border-bottom:1px solid var(--line)}td{padding:11px 12px;border-bottom:1px solid #233249;color:#d2dbea;white-space:nowrap;font-variant-numeric:tabular-nums}tr:last-child td{border:0}.code{border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700;background:#173e36;color:var(--green)}.code.error{background:#442a39;color:var(--red)}.empty{text-align:center;color:var(--muted);padding:24px}.footer{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;padding:20px 0 0}.footer a{text-decoration:none}.offline{background:#402e3d;border-color:#704555;color:#ffaaa8}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.content{grid-template-columns:1fr}.layout{padding:0 20px 32px}.hero{margin-top:28px}}@media(max-width:520px){.layout{padding:0 15px 24px}.top{height:70px}.environment{display:none}.hero{align-items:flex-start;flex-direction:column}.metric{padding:14px}.metric-value{font-size:24px}.panel{padding:17px}.service{grid-template-columns:1fr}.footer{flex-direction:column}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">↗</span>DevOps Pulse</div><div class="topright"><span class="environment" id="topEnv">Connecting…</span><span class="health" id="healthBadge"><span class="dot"></span><span id="indicator">Connecting</span></span></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Application observatory</div><h1>Service overview</h1><p>Live health, deployment metadata and request activity for this application instance.</p></div><button class="btn primary" id="refresh">↻ Refresh data</button></section>
+<section class="metrics" aria-label="Application metrics">
+<div class="metric"><div class="metric-label">Service health<span class="metric-icon" aria-hidden="true">♥</span></div><div class="metric-value" id="healthValue">—</div><div class="hint">Current application status</div></div>
+<div class="metric"><div class="metric-label">App version<span class="metric-icon" aria-hidden="true">◈</span></div><div class="metric-value" id="version">—</div><div class="hint">Release identifier</div></div>
+<div class="metric"><div class="metric-label">Uptime<span class="metric-icon" aria-hidden="true">◷</span></div><div class="metric-value" id="uptime">—</div><div class="hint">Since this instance started</div></div>
+<div class="metric"><div class="metric-label">HTTP requests<span class="metric-icon" aria-hidden="true">⇄</span></div><div class="metric-value" id="requests">—</div><div class="hint">Excludes dashboard polling</div></div>
+</section>
+<section class="content">
+<div class="panel"><div class="panel-head"><h2>Service details</h2><span class="tag">Runtime</span></div><div class="service">
+<div class="field"><div class="hint">Environment</div><div class="value" id="env">—</div></div>
+<div class="field"><div class="hint">Endpoint</div><div class="value">HTTP /health</div></div>
+<div class="field"><div class="hint">Container port</div><div class="value">8080 (default)</div></div>
+<div class="field"><div class="hint">Health check response</div><div class="value good" id="healthCode">—</div></div>
+</div><div class="actions"><button class="btn" data-test="health">Run health check</button><button class="btn" data-test="version">Check version</button><button class="btn danger" data-test="api/simulate-error">Generate test 503</button></div><p class="testresult" role="status" id="testResult">Test HTTP endpoints to create activity. The test 503 will not crash the service.</p></div>
+<div class="panel"><div class="panel-head"><h2>Request outcomes</h2><span class="tag">Since startup</span></div><div class="chart">
+<div><div class="statline"><span>Successful</span><strong id="successCount">—</strong></div><div class="track"><div class="fill s" id="successBar"></div></div></div>
+<div><div class="statline"><span>Errors</span><strong id="errorCount">—</strong></div><div class="track"><div class="fill e" id="errorBar"></div></div></div>
+<div class="summary"><div class="ring" id="ring" data-rate="—"></div><div><strong>Success rate</strong><div class="hint" id="outcomeHint">Waiting for metrics</div></div></div>
+</div></div>
+</section>
+<section class="panel"><div class="panel-head"><h2>Recent HTTP activity</h2><span class="tag">Latest 15 requests</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Time (local)</th><th scope="col">Method</th><th scope="col">Path</th><th scope="col">Status</th><th scope="col">Response</th></tr></thead><tbody id="events"><tr><td colspan="5" class="empty">Waiting for live activity…</td></tr></tbody></table></div></section>
+</main>
+<footer class="footer"><span>Metrics are local to this application instance and reset on restart.</span><span id="updated">Connecting to service…</span></footer>
+</div>
+<script>
+const el = id => document.getElementById(id);
+const base = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+const time = seconds => seconds < 60 ? seconds + "s" : Math.floor(seconds/60) < 60 ? Math.floor(seconds/60)+"m "+seconds%60+"s" : Math.floor(seconds/3600)+"h "+Math.floor(seconds%3600/60)+"m";
+function rowFor(event) {
+  const tr = document.createElement("tr");
+  [new Date(event.time).toLocaleTimeString(), event.method, event.path, event.status, event.ms.toFixed(1)+" ms"].forEach((value, i) => {
+    const td = document.createElement("td");
+    if(i===3){const badge=document.createElement("span");badge.className="code"+(event.status>=400?" error":"");badge.textContent=value;td.append(badge)}else{td.textContent=value}
+    tr.append(td);
+  });
+  return tr;
+}
+async function refresh(){
+  try {
+    const res=await fetch(base+"api/status",{cache:"no-store"}); if(!res.ok) throw new Error("HTTP "+res.status);
+    const data=await res.json(), m=data.metrics, rate=m.requests ? Math.round(m.successful/m.requests*100):0;
+    el("topEnv").textContent=data.environment;el("env").textContent=data.environment;
+    el("healthBadge").classList.remove("offline");el("indicator").textContent="Service healthy";el("healthValue").textContent="Healthy";
+    el("version").textContent=data.version;el("uptime").textContent=time(data.uptimeSeconds);el("requests").textContent=m.requests.toLocaleString();
+    el("successCount").textContent=m.successful;el("errorCount").textContent=m.errors;
+    el("successBar").style.width=rate+"%";el("errorBar").style.width=(m.requests?100-rate:0)+"%";
+    el("ring").dataset.rate=m.requests?rate+"%":"—";el("ring").style.background="conic-gradient(var(--green) "+rate*3.6+"deg,#28364d 0deg)";
+    el("outcomeHint").textContent=m.requests?m.successful+" of "+m.requests+" tracked requests":"No tracked requests yet";
+    el("events").replaceChildren(...data.recent.map(rowFor));
+    if(!data.recent.length){const r=document.createElement("tr"),c=document.createElement("td");c.colSpan=5;c.className="empty";c.textContent="No requests yet. Run a health check to start.";r.append(c);el("events").append(r)}
+    el("updated").textContent="Updated "+new Date(data.timestamp).toLocaleTimeString();
+  } catch(err){el("healthBadge").classList.add("offline");el("indicator").textContent="Service unreachable";el("healthValue").textContent="Unknown";el("updated").textContent="Unable to refresh; displayed metrics may be stale."}
+}
+async function test(path){
+  const result=el("testResult");result.textContent="Testing /"+path+"…";
+  try{const r=await fetch(base+path,{cache:"no-store"}),data=await r.json();result.textContent="GET /"+path+" → HTTP "+r.status+" · "+(data.message||data.status||data.version);if(path==="health")el("healthCode").textContent="HTTP "+r.status;}catch(e){result.textContent="Request could not be completed."}
+  refresh();
+}
+document.querySelectorAll("[data-test]").forEach(btn=>btn.addEventListener("click",()=>test(btn.dataset.test)));
+el("refresh").addEventListener("click",refresh);refresh();setInterval(refresh,5000);
+</script>
+</body></html>
